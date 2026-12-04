@@ -6,6 +6,9 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
     groups:
       maven-dependencies:
         patterns:
@@ -20,8 +23,27 @@ updates:
     directory: "/stack"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
     groups:
       docker-compose:
+        patterns:
+          - "*"
+        update-types:
+          - "patch"
+          - "minor"
+          - "major"
+
+  # npm: BPMN lint tooling (package.json at the root)
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    cooldown:
+      default-days: 7
+      semver-major-days: 14
+    groups:
+      npm-dependencies:
         patterns:
           - "*"
         update-types:
@@ -34,6 +56,8 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    cooldown:
+      default-days: 7
     groups:
       github-actions:
         patterns:
