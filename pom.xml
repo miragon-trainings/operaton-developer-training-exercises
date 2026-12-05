@@ -8,7 +8,12 @@
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <!-- Aligned to the Spring Boot version Operaton 2.2.2 is built and tested against. -->
+        <!--
+          Ahead of Operaton: Operaton 2.2.2 is built and tested against Spring Boot 4.1.3 (Framework 7.0.11),
+          no Operaton release targets 4.2 yet. We run 4.2 to stay on the current Boot line together with
+          Spring Cloud 2026.0.0 (extra-task-1, accepts only 4.2.x); all exercises are verified on it.
+          Move back in line once an Operaton release is built against Spring Boot 4.2.
+        -->
         <version>4.2.0</version>
         <relativePath/>
     </parent>
