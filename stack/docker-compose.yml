@@ -21,7 +21,7 @@ services:
   # --- EnterpriseGlue "The Bridge" — additional Operaton UI (http://localhost:8081) ---
 
   enterpriseglue-db:
-    image: postgres:18-alpine
+    image: postgres:19-alpine
     container_name: enterpriseglue-db
     restart: always
     # No host port published: the Bridge's own database stays internal.
@@ -38,7 +38,7 @@ services:
       retries: 20
 
   enterpriseglue-backend:
-    image: ghcr.io/enterpriseglue/enterpriseglue-the-bridge-oss-backend:v0.28.7
+    image: ghcr.io/enterpriseglue/enterpriseglue-the-bridge-oss-backend:v0.40.15
     container_name: enterpriseglue-backend
     restart: always
     init: true
@@ -97,7 +97,7 @@ services:
       retries: 10
 
   enterpriseglue-frontend:
-    image: ghcr.io/enterpriseglue/enterpriseglue-the-bridge-oss-frontend:v0.28.7
+    image: ghcr.io/enterpriseglue/enterpriseglue-the-bridge-oss-frontend:v0.40.15
     container_name: enterpriseglue-frontend
     restart: always
     depends_on:
