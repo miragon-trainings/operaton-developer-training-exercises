@@ -21,7 +21,7 @@ services:
   # --- EnterpriseGlue "The Bridge" — additional Operaton UI (http://localhost:8081) ---
 
   enterpriseglue-db:
-    image: postgres:19-alpine
+    image: postgres:18-alpine
     container_name: enterpriseglue-db
     restart: always
     # No host port published: the Bridge's own database stays internal.
@@ -86,7 +86,7 @@ services:
       # "Engine base URL must use HTTPS when endpoint policy is enforced" (shown as a generic
       # error in the UI). These three variables are the documented opt-in for exactly that case:
       # an exact host allowlist entry, the private-host opt-in and the plain-HTTP override.
-      # See https://github.com/EnterpriseGlue/enterpriseglue-the-bridge-oss/blob/v0.28.7/docs/reference/configuration.md#engine-endpoint-policy
+      # See https://github.com/EnterpriseGlue/enterpriseglue-the-bridge-oss/blob/v0.40.15/docs/reference/configuration.md#engine-endpoint-policy
       EG_ENGINE_ALLOWED_HOSTS: host.docker.internal
       EG_ENGINE_ALLOW_PRIVATE_HOSTS: "true"
       EG_ALLOW_INSECURE_ENGINE_HTTP: "true"
