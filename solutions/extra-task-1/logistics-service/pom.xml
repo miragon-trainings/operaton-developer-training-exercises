@@ -139,6 +139,18 @@
                 <configuration>
                     <mainClass>io.miragon.training.TrainingWorkerApplication</mainClass>
                 </configuration>
+                <!-- Startup check (see solutions/pom.xml): there is no engine to deploy to, and a failed
+                     worker auto-deployment stops the application, so the check runs without it. -->
+                <executions>
+                    <execution>
+                        <id>startup-check</id>
+                        <configuration>
+                            <arguments combine.children="append">
+                                <argument>--dev.bpm-crafters.process-api.worker.deployment.enabled=false</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
