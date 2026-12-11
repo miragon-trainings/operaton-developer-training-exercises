@@ -37,6 +37,8 @@ jobs:
           npm ci
           npm run lint:bpmn
 
+      # verify also starts every solution service once on its runtime classpath and fails if one does
+      # not become ready (startup check, see solutions/pom.xml)
       - name: Build
         run: ./mvnw clean verify
 
