@@ -218,12 +218,17 @@ client (generator block including the Jackson dependencies) with:
 - `io.holunda.c7:c7-rest-client-spring-boot-starter-feign-4`: the REST client the adapter talks to
   `/engine-rest` with (the adapter declares it as `provided`)
 
-Configure the adapter in `application.yaml`:
+Configure the worker and the adapter in `application.yaml`:
 
 ```yaml
 dev:
   bpm-crafters:
     process-api:
+      worker:
+        deployment:
+          enabled: true
+          bpmnResourcePattern: "classpath*:/**/*.bpmn"
+          dmnResourcePattern: "classpath*:/**/*.dmn"
       adapter:
         operaton-remote:
           enabled: true
@@ -257,8 +262,8 @@ auto-configures (only Jackson 3). Provide it as a `@Bean` in a small `@Configura
   completion and failure.
 - `RemoteWelcomeKitProcessAdapter` starts the process via
   `startProcessApi.startProcess(new StartProcessByDefinitionCmd(PROCESS_ID, Map.of("name", ...)))`.
-- A small adapter deploys the model through the engine-neutral `DeploymentApi`
-  (`DeployBundleCommand` with the `NamedResource`s from `classpath*:bpmn/*.bpmn`).
+- The model needs no code of its own: the worker library's auto-deployment (the `worker.deployment`
+  block from step 8) deploys it into the shared engine through the remote adapter.
 
 Add an `ArchitectureTest` here as well that forbids every dependency on `org.operaton..`. After that
 the two services differ only in their adapter: embedded in the engine host, remote in the logistics
@@ -272,10 +277,10 @@ service.
   [Exercise 4 · Add-on](exercise-04-addon.md).
 - Service tasks and user tasks are delivered via polling roughly every 5 seconds. A `confirm`
   right after the registration may therefore not find a task yet.
-- The worker library's auto-deployment option (`dev.bpm-crafters.process-api.worker.deployment`)
-  doesn't kick in with the remote adapter. That's why the logistics service deploys its model itself
-  through the `DeploymentApi`. In the engine host, the Operaton starter's auto-deployment keeps
-  deploying.
+- The worker library's auto-deployment (`dev.bpm-crafters.process-api.worker.deployment`) runs in
+  the Process-Engine-API lifecycle, once the adapter is up. That's why it works with the remote adapter
+  as well (since `process-engine-worker` 0.9.0). In the engine host, the Operaton starter's
+  auto-deployment keeps deploying.
 
 ## Expected result
 

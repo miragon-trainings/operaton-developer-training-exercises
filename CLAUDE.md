@@ -113,8 +113,9 @@ Multi-module Maven project:
 - `solutions/exercise-{01-07}/` + `solutions/extra-task-1/` — Cumulative solutions, each building on the previous.
   Extra Task 1 is nested like Exercise 7: `process-application/` (process-engine-api via the Operaton embedded
   adapter) + `logistics-service/` (process-engine-api via the Operaton remote adapter, which talks to `/engine-rest`
-  through the holunda `c7-rest-client` Feign starter, `feign.client.config.default.url`; deploys its model itself
-  through the `DeploymentApi`, since the worker library's auto-deployment doesn't trigger with the remote adapter).
+  through the holunda `c7-rest-client` Feign starter, `feign.client.config.default.url`; its model is deployed by
+  the worker library's auto-deployment, `worker.deployment.enabled`, which runs in the process-engine-api lifecycle
+  and so works with the remote adapter since process-engine-worker 0.9.0).
   Exercise 7 is nested into two sub-services: `solutions/exercise-07/process-application/` (the generic
   engine host, which additively broadcasts `Signal_MemberActivated`) + `solutions/exercise-07/logistics-service/`
   (the remote owner of the `sendWelcomeKit` process; generates its own typed engine client in-module).
