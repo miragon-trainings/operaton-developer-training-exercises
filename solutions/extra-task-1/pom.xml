@@ -30,8 +30,8 @@
     <properties>
         <!-- bpm-crafters process-engine-api: engine-neutral abstraction layer -->
         <process-engine-api.version>1.8</process-engine-api.version>
-        <process-engine-worker.version>0.8.5</process-engine-worker.version>
-        <process-engine-adapter-operaton.version>2026.11.1</process-engine-adapter-operaton.version>
+        <process-engine-worker.version>0.9.0</process-engine-worker.version>
+        <process-engine-adapter-operaton.version>2026.12.1</process-engine-adapter-operaton.version>
         <!-- REST client of the Operaton remote adapter (version the adapter is built against) -->
         <c7-rest-client.version>2026.11.1</c7-rest-client.version>
         <!-- Spring Cloud release train of the Feign client used by the remote adapter; must match the

@@ -40,6 +40,18 @@
             <artifactId>process-engine-worker-spring-boot-starter</artifactId>
             <version>${process-engine-worker.version}</version>
         </dependency>
+        <!-- spring-tx: the worker library needs it at runtime but declares it 'provided' (since 0.9.0);
+             this service has no database, so nothing else brings it -->
+        <dependency>
+            <groupId>org.springframework</groupId>
+            <artifactId>spring-tx</artifactId>
+        </dependency>
+        <!-- Bean Validation: the worker's @Validated properties need an implementation; the Operaton
+             adapter made spring-boot-starter-validation optional in 2026.12.1 -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
         <!-- Operaton adapter: plugs the process-engine-api onto the REMOTE engine via /engine-rest -->
         <dependency>
             <groupId>dev.bpm-crafters.process-engine-adapters</groupId>
@@ -53,6 +65,13 @@
             <groupId>io.holunda.c7</groupId>
             <artifactId>c7-rest-client-spring-boot-starter-feign-4</artifactId>
             <version>${c7-rest-client.version}</version>
+        </dependency>
+        <!-- Jackson 2 (+ java.time module): the REST client maps process variables with a Jackson 2
+             ObjectMapper (see Jackson2ObjectMapperConfig); Spring Boot 4 and, since 0.9.0, the worker
+             library only bring Jackson 3 -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.datatype</groupId>
+            <artifactId>jackson-datatype-jsr310</artifactId>
         </dependency>
         <!-- Runtime-Typen der bpmn-to-code generierten Process-API -->
         <dependency>
