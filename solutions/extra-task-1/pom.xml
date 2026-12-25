@@ -36,7 +36,7 @@
         <c7-rest-client.version>2026.11.1</c7-rest-client.version>
         <!-- Spring Cloud release train of the Feign client used by the remote adapter; must match the
              Spring Boot version (2026.0.x = Boot 4.2.x) -->
-        <spring-cloud.version>2026.0.0</spring-cloud.version>
+        <spring-cloud.version>2026.0.1</spring-cloud.version>
     </properties>
 
     <dependencyManagement>
