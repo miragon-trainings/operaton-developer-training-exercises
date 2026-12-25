@@ -14,7 +14,7 @@
           Spring Cloud 2026.0.0 (extra-task-1, accepts only 4.2.x); all exercises are verified on it.
           Move back in line once an Operaton release is built against Spring Boot 4.2.
         -->
-        <version>4.2.0</version>
+        <version>4.2.1</version>
         <relativePath/>
     </parent>
 
@@ -39,7 +39,7 @@
         <java.version>21</java.version>
         <operaton.version>2.2.2</operaton.version>
         <archunit.version>1.5.1</archunit.version>
-        <bpmn-to-code.version>7.2.1</bpmn-to-code.version>
+        <bpmn-to-code.version>7.3.0</bpmn-to-code.version>
         <openapi-generator.version>7.28.0</openapi-generator.version>
         <process-test-coverage.version>1.0.0</process-test-coverage.version>
     </properties>
