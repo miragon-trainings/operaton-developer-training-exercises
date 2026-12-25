@@ -77,6 +77,12 @@
             <artifactId>process-engine-adapter-operaton-embedded-spring-boot-starter</artifactId>
             <version>${process-engine-adapter-operaton.version}</version>
         </dependency>
+        <!-- Micrometer: the embedded adapter's auto-configuration needs MeterRegistry on the classpath;
+             since process-engine-worker 0.9.0 it no longer comes transitively -->
+        <dependency>
+            <groupId>io.micrometer</groupId>
+            <artifactId>micrometer-core</artifactId>
+        </dependency>
         <!-- Runtime types referenced by the bpmn-to-code generated process API -->
         <dependency>
             <groupId>io.miragon</groupId>

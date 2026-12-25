@@ -186,6 +186,23 @@
                 <configuration>
                     <mainClass>io.miragon.training.TrainingWorkerApplication</mainClass>
                 </configuration>
+                <!-- Startup check (see solutions/pom.xml): without an engine, EngineDeploymentAdapter keeps
+                     retrying for up to a minute after the application is ready, so the JVM outlives the
+                     stop goal. Its own JMX port keeps it from blocking the next service's check. -->
+                <executions>
+                    <execution>
+                        <id>startup-check</id>
+                        <configuration>
+                            <jmxPort>9002</jmxPort>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>startup-check-stop</id>
+                        <configuration>
+                            <jmxPort>9002</jmxPort>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>

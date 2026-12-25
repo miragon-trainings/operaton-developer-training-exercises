@@ -12,6 +12,7 @@ import io.miragon.bpmn.runtime.ElementId;
 import io.miragon.bpmn.runtime.Event;
 import io.miragon.bpmn.runtime.FlowNode;
 import io.miragon.bpmn.runtime.FlowScope;
+import io.miragon.bpmn.runtime.GeneratedByBpmnToCode;
 import io.miragon.bpmn.runtime.HasJobType;
 import io.miragon.bpmn.runtime.HasMessage;
 import io.miragon.bpmn.runtime.HasSuccessors;
@@ -22,6 +23,7 @@ import io.miragon.bpmn.runtime.TimerEvent;
 import io.miragon.bpmn.runtime.TimerType;
 import java.util.List;
 
+@GeneratedByBpmnToCode
 public final class MembershipProcessApi {
   public static final ProcessId PROCESS_ID = new ProcessId("membership");
 
