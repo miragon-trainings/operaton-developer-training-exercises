@@ -132,7 +132,7 @@ cd stack && docker-compose up -d
    | How EnterpriseGlue connects | `Connect directly to the engine` |
    | Endpoint URL | `http://host.docker.internal:8080/engine-rest` |
    | Endpoint authentication | `Username and password` → Username `admin`, Password `admin` |
-   | Environment label | `Dev` (preselected) |
+   | Environment label | Optional; keep `Choose an environment` |
 
    Leave everything else at its defaults. The endpoint URL is the same REST API the Cockpit uses.
    From inside the container the host is reachable via `host.docker.internal`, not via `localhost`.
