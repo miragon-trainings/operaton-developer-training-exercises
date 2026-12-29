@@ -14,15 +14,7 @@ public final class ServiceTasks {
 
   public static final String NOTIFY_COMMUNITY = "notifyCommunity";
 
-  public static final String RE_SEND_CONFIRMATION_MAIL = "reSendConfirmationMail";
-
   public static final String REVOKE_CLAIM = "revokeClaim";
-
-  public static final String SEND_CONFIRMATION_MAIL = "sendConfirmationMail";
-
-  public static final String SEND_REJECTION_MAIL = "sendRejectionMail";
-
-  public static final String SEND_WELCOME_MAIL = "sendWelcomeMail";
 
   private ServiceTasks() {
   }
@@ -31,10 +23,6 @@ public final class ServiceTasks {
     return List.of(
         CLAIM_MEMBERSHIP,
         NOTIFY_COMMUNITY,
-        RE_SEND_CONFIRMATION_MAIL,
-        REVOKE_CLAIM,
-        SEND_CONFIRMATION_MAIL,
-        SEND_REJECTION_MAIL,
-        SEND_WELCOME_MAIL);
+        REVOKE_CLAIM);
   }
 }
