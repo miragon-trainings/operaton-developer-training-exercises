@@ -95,7 +95,7 @@ class NotificationJoinProcessTest {
 
     private List<LockedExternalTask> fetchAndLockNotificationTasks() {
         return externalTasks().fetchAndLock(2, WORKER_ID)
-                .topic(MembershipProcessApi.FlowNodes.ServiceTaskSendWelcomeMail.INSTANCE.getJobType(), LOCK_DURATION_MILLIS)
+                .topic("sendWelcomeMail", LOCK_DURATION_MILLIS)
                 .topic(MembershipProcessApi.FlowNodes.ServiceTaskNotifyCommunity.INSTANCE.getJobType(), LOCK_DURATION_MILLIS)
                 .execute();
     }
