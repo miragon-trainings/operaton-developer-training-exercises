@@ -45,6 +45,19 @@ jobs:
       - name: Build
         run: ./mvnw clean verify
 
+      # Fail if the build regenerated a process API that differs from the committed one. Only solutions/
+      # commits generated files; services/process-application belongs to the participants.
+      - name: Verify Generated Process API
+        run: |
+          generated=':(glob)solutions/**/src/main/java/**/adapter/process/**'
+          stale=$(git status --porcelain --untracked-files=all -- "$generated")
+          if [ -n "$stale" ]; then
+            echo "::error::The committed process API is out of date. Run './mvnw generate-sources' and commit the result."
+            echo "$stale"
+            git --no-pager diff -- "$generated"
+            exit 1
+          fi
+
       # The Aufgabe-7 worker template lives under templates/ and is not part of the default reactor
       # (so services/ stays clean for exercises 0–6). Compile it here so the starter never rots. Its pom
       # targets its final home (services/logistics-service), so we install the root pom first to resolve
