@@ -21,7 +21,7 @@ cd solutions/exercise-01 && ../../mvnw spring-boot:run
 ./mvnw test
 
 # Run a single test class
-./mvnw test -Dtest=<TestClassName>
+./mvnw test -Dtest=<TestClassName> -Dsurefire.failIfNoSpecifiedTests=false
 
 # Optional: EnterpriseGlue The Bridge (additional UI, needs Docker; NOT required to run the app)
 cd stack && docker-compose up -d
@@ -55,7 +55,7 @@ variables in `stack/docker-compose.yml` opt the plain-HTTP training engine back 
 
 ## Architecture
 
-Hexagonal architecture (ports & adapters) enforced at build time via ArchUnit tests:
+Hexagonal architecture (ports & adapters), enforced at build time via ArchUnit tests (see "Architecture Rules" for the modules covered):
 
 ```
 REST / JavaDelegates           Application              Operaton / Database
@@ -168,4 +168,6 @@ Workflow: register → send confirmation mail → wait for confirmation (with ti
 
 ## Architecture Rules (ArchUnit)
 
-Architecture constraints are verified at test time. Domain classes must have zero framework imports; adapters must only depend on application ports. Run `./mvnw test -Dtest=ArchitectureTest` to verify.
+Architecture constraints are verified at test time by the `ArchitectureTest` of `services/process-application` (and its starter copy), `solutions/extra-task-1/process-application` and `solutions/extra-task-1/logistics-service`. Domain classes must have zero framework imports; adapters must only depend on application ports. Run `./mvnw test -Dtest=ArchitectureTest -Dsurefire.failIfNoSpecifiedTests=false` to verify; the flag skips the modules without that test.
+
+The solutions `exercise-01` to `exercise-07` have no `ArchitectureTest` of their own. To check one, load it into `services/process-application` (`load-solution`); the module's test stays in place.
