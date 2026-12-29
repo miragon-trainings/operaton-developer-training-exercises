@@ -51,6 +51,7 @@
                                     <argument>--server.port=0</argument>
                                     <argument>--spring.datasource.url=jdbc:h2:mem:startup-check;DB_CLOSE_DELAY=-1</argument>
                                 </arguments>
+                                <jmxPort>${startup-check.jmx-port}</jmxPort>
                                 <wait>1000</wait>
                                 <maxAttempts>120</maxAttempts>
                             </configuration>
@@ -60,11 +61,38 @@
                             <goals>
                                 <goal>stop</goal>
                             </goals>
+                            <configuration>
+                                <jmxPort>${startup-check.jmx-port}</jmxPort>
+                            </configuration>
                         </execution>
                     </executions>
                 </plugin>
             </plugins>
         </pluginManagement>
+        <plugins>
+            <!--
+              Startup check: a free JMX port per service. The stop goal returns before the JVM has exited, so on
+              a shared port the next start goal can reach the previous service, which is still shutting down.
+            -->
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>build-helper-maven-plugin</artifactId>
+                <executions>
+                    <execution>
+                        <id>startup-check-jmx-port</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>reserve-network-port</goal>
+                        </goals>
+                        <configuration>
+                            <portNames>
+                                <portName>startup-check.jmx-port</portName>
+                            </portNames>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
     </build>
 
 </project>
