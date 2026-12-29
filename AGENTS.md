@@ -124,6 +124,8 @@ Multi-module Maven project:
   ready. It runs on the runtime classpath, so it catches dependencies a library bump stops bringing
   transitively, which the tests (test classpath) miss. Per-service overrides: the exercise-07 logistics-service
   uses JMX port 9002, the extra-task-1 logistics-service runs without worker auto-deployment (no engine in CI).
+- Generated process API: the solutions from Exercise 4 on commit `adapter/process/`, written by bpmn-to-code on every
+  build. After a `.bpmn` change run `./mvnw generate-sources` and commit the result; `build.yml` fails when it is stale.
 - `models/` — Reference BPMN/DMN models
 - `stack/docker-compose.yml` runs only the optional **EnterpriseGlue The Bridge** (frontend on host `:8081`;
   backend + its own database are internal, not published), an additional UI that connects to the engine's
