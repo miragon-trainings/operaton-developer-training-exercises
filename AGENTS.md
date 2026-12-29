@@ -120,7 +120,7 @@ Multi-module Maven project:
   engine host, which additively broadcasts `Signal_MemberActivated`) + `solutions/exercise-07/logistics-service/`
   (the remote owner of the `sendWelcomeKit` process; generates its own typed engine client in-module).
 - Startup check: `./mvnw verify` starts every service under `solutions/` once (`spring-boot:start`/`stop`,
-  execution `startup-check` in `solutions/pom.xml`, in-memory H2, random port) and fails if it does not become
+  execution `startup-check` in `solutions/pom.xml`, in-memory H2, random HTTP and JMX port) and fails if it does not become
   ready. It runs on the runtime classpath, so it catches dependencies a library bump stops bringing
   transitively, which the tests (test classpath) miss. Per-service overrides: the exercise-07 logistics-service
   uses JMX port 9002, the extra-task-1 logistics-service runs without worker auto-deployment (no engine in CI).
